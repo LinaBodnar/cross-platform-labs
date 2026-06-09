@@ -51,6 +51,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.napier)
             implementation(libs.kotlinx.datetime)
+            implementation(compose.materialIconsExtended)
 
             implementation("org.jetbrains.androidx.navigation:navigation-compose:2.8.0-alpha10")
         }
