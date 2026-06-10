@@ -21,7 +21,6 @@ fun TimeZonePickerDialog(
 ) {
     var search by remember { mutableStateOf("") }
 
-    // Тільки зони формату Continent/City, без сміття типу ACT, AET
     val allZones = remember {
         TimeZone.availableZoneIds
             .filter { it.contains("/") && !it.startsWith("Etc/") && !it.startsWith("SystemV/") }

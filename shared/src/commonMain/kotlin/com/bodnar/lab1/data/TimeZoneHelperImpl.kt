@@ -16,7 +16,7 @@ class TimeZoneHelperImpl : TimeZoneHelper {
     }
 
     override fun currentTime(): String {
-        val currentMoment = kotlinx.datetime.Clock.System.now()
+        val currentMoment = kotlin.time.Clock.System.now()
         val dateTime: LocalDateTime = currentMoment
             .toLocalDateTime(TimeZone.currentSystemDefault())
         return formatDateTime(dateTime)
@@ -29,7 +29,7 @@ class TimeZoneHelperImpl : TimeZoneHelper {
 
     override fun hoursFromTimeZone(otherTimeZoneId: String): Double {
         val currentTimeZone = TimeZone.currentSystemDefault()
-        val currentUTCInstant = kotlinx.datetime.Clock.System.now()
+        val currentUTCInstant = kotlin.time.Clock.System.now()
         val otherTimeZone = TimeZone.of(otherTimeZoneId)
         val currentDateTime: LocalDateTime = currentUTCInstant.toLocalDateTime(currentTimeZone)
         val currentOtherDateTime: LocalDateTime = currentUTCInstant.toLocalDateTime(otherTimeZone)
@@ -38,14 +38,14 @@ class TimeZoneHelperImpl : TimeZoneHelper {
 
     override fun getTime(timezoneId: String): String {
         val timezone = TimeZone.of(timezoneId)
-        val currentMoment = kotlinx.datetime.Clock.System.now()
+        val currentMoment = kotlin.time.Clock.System.now()
         val dateTime: LocalDateTime = currentMoment.toLocalDateTime(timezone)
         return formatDateTime(dateTime)
     }
 
     override fun getDate(timezoneId: String): String {
         val timezone = TimeZone.of(timezoneId)
-        val currentMoment = kotlinx.datetime.Clock.System.now()
+        val currentMoment = kotlin.time.Clock.System.now()
         val dateTime: LocalDateTime = currentMoment.toLocalDateTime(timezone)
         return "${dateTime.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }}, " +
                 "${dateTime.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${dateTime.date.dayOfMonth}"
@@ -122,7 +122,7 @@ class TimeZoneHelperImpl : TimeZoneHelper {
         if (hour !in timeRange) {
             return false
         }
-        val currentUTCInstant = kotlinx.datetime.Clock.System.now()
+        val currentUTCInstant = kotlin.time.Clock.System.now()
         val currentOtherDateTime: LocalDateTime = currentUTCInstant.toLocalDateTime(otherTimeZone)
         val otherDateTimeWithHour = LocalDateTime(
             currentOtherDateTime.year,

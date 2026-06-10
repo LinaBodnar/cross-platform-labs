@@ -16,7 +16,7 @@ kotlin-wrappers = "2026.6.1"
 kotlinx-coroutines = "1.11.0"
 material3 = "1.11.0-alpha07"
 napier = "2.7.1"
-kotlinx-datetime = "0.6.0"
+kotlinx-datetime = "0.7.0"
 navigation-compose = "2.9.2"
 material-icons-core = "1.7.3"
 
